@@ -1,0 +1,90 @@
+{
+  "name": "实验报告审查规则集",
+  "version": "1.0",
+  "description": "面向高校实验报告 / 检测报告的结构完整性审查。检查项对应报告必备要素：目的、方法、数据、结论、签署。",
+  "rules": [
+    {
+      "id": "R-01",
+      "title": "报告基本信息",
+      "category": "文档信息",
+      "weight": "critical",
+      "type": "all",
+      "standard": "须含报告名称、作者、日期",
+      "basis": "实验记录可追溯要求",
+      "checks": [
+        { "id": "R-01a", "title": "报告标题", "type": "presence", "keywords": ["实验报告", "Report", "检测报告"] },
+        { "id": "R-01b", "title": "日期", "type": "presence", "keywords": ["日期", "Date", "202"] }
+      ]
+    },
+    {
+      "id": "R-02",
+      "title": "实验目的明确",
+      "category": "内容完整",
+      "weight": "critical",
+      "type": "presence",
+      "keywords": ["目的", "Objective", "Aim", "Purpose", "目标"],
+      "standard": "须说明实验目的",
+      "basis": "实验报告基本结构"
+    },
+    {
+      "id": "R-03",
+      "title": "实验方法可复现",
+      "category": "内容完整",
+      "weight": "critical",
+      "type": "presence",
+      "keywords": ["方法", "Method", "步骤", "Procedure", "Testing"],
+      "standard": "须描述实验方法与步骤，足以复现",
+      "basis": "可复现性原则"
+    },
+    {
+      "id": "R-04",
+      "title": "实验数据记录",
+      "category": "数据",
+      "weight": "critical",
+      "type": "presence",
+      "keywords": ["数据", "结果", "Result", "Data", "table", "Table"],
+      "standard": "须记录实测数据或结果",
+      "basis": "实验记录要求"
+    },
+    {
+      "id": "R-05",
+      "title": "结论或分析",
+      "category": "内容完整",
+      "weight": "normal",
+      "type": "presence",
+      "keywords": ["结论", "Conclusion", "分析", "Discussion", "总结"],
+      "standard": "须给出结论或分析讨论",
+      "basis": "实验报告基本结构"
+    },
+    {
+      "id": "R-06",
+      "title": "引用标准或文献",
+      "category": "依据",
+      "weight": "minor",
+      "type": "presence",
+      "keywords": ["标准", "规范", "Standard", "GB", "ASTM", "BS EN", "参考文献"],
+      "standard": "宜注明所依据的标准或参考文献",
+      "basis": "检测报告规范"
+    },
+    {
+      "id": "R-07",
+      "title": "无待定占位内容",
+      "category": "文档质量",
+      "weight": "normal",
+      "type": "absence",
+      "keywords": ["待补充", "TODO", "待定", "此处填写", "XXXX"],
+      "standard": "正式报告不应残留占位符",
+      "basis": "交付质量要求"
+    },
+    {
+      "id": "R-08",
+      "title": "数值结果带单位",
+      "category": "数据",
+      "weight": "minor",
+      "type": "presence",
+      "keywords": ["kg", "mm", "MPa", "%", "g/", "cm", "kN"],
+      "standard": "实测数值应标注单位",
+      "basis": "量纲完整性要求"
+    }
+  ]
+}
